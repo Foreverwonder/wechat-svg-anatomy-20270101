@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,max-scale=1.0,user-scalable=0">
+<title>SVG 长动画最小骨架 · 零高容器 + 宽度伸长 + SMIL</title>
+</head>
+<body style="margin:0;background:#fffbf3;font-family:system-ui,-apple-system,'PingFang SC',sans-serif;">
+
+<!-- 这一整块可以直接粘进微信公众号「SVG/HTML 源码」模式：无 JS、无 style 标签、无 id -->
+<section style="display:block;overflow:hidden;pointer-events:none;margin:0;line-height:0;background:#fffbf3;">
+
+  <!-- 第一层：零高容器。长图浮在上面，不占布局高度 -->
+  <section style="height:0;overflow:visible;">
+    <svg viewBox="0 0 1080 4000" style="width:100%;height:auto;display:inline-block;vertical-align:top;pointer-events:none;" role="img" aria-label="示例长动画">
+      <rect width="1080" height="4000" fill="#fffbf3"/>
+
+      <!-- 第 1 屏 · 逐字滑入 + 手绘红线 -->
+      <g transform="translate(120 240)">
+        <g opacity="0">
+          <path d="M0 130 L0 0 L92 0 L92 130 M0 65 L78 65" fill="none" stroke="#eb3123" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <animateTransform attributeName="transform" type="translate" begin="0.1" dur="0.42" values="-40 0;0 0" calcMode="spline" keyTimes="0;1" keySplines=".2 .72 .3 1" fill="freeze"/>
+          <animate attributeName="opacity" begin="0.1" dur="0.25" values="0;1" fill="freeze"/>
+        </g>
+        <g opacity="0" transform="translate(140 0)">
+          <path d="M0 130 L0 0 L92 0 L92 130 M0 65 L78 65" fill="none" stroke="#eb3123" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <animateTransform attributeName="transform" type="translate" additive="sum" begin="0.28" dur="0.42" values="-40 0;0 0" calcMode="spline" keyTimes="0;1" keySplines=".2 .72 .3 1" fill="freeze"/>
+          <animate attributeName="opacity" begin="0.28" dur="0.25" values="0;1" fill="freeze"/>
+        </g>
+        <g opacity="0" transform="translate(280 0)">
+          <path d="M0 0 L92 0 L74 94 L18 94 Z M46 112 v18" fill="none" stroke="#eb3123" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <animateTransform attributeName="transform" type="translate" additive="sum" begin="0.46" dur="0.42" values="-40 0;0 0" calcMode="spline" keyTimes="0;1" keySplines=".2 .72 .3 1" fill="freeze"/>
+          <animate attributeName="opacity" begin="0.46" dur="0.25" values="0;1" fill="freeze"/>
+        </g>
+        <path d="M0 210 Q 260 165 540 205 T 840 195" fill="none" stroke="#eb3123" stroke-width="6" stroke-linecap="round" stroke-dasharray="1200" stroke-dashoffset="1200">
+          <animate attributeName="stroke-dashoffset" begin="0.8" dur="0.9" values="1200;0" calcMode="spline" keySplines=".32 0 .22 1" fill="freeze"/>
+        </path>
+        <g opacity="0" transform="translate(0 270)">
+          <path d="M0 0h560v22H0z M0 44h420v22H0z M0 88h470v22H0z" fill="#2b2b2b"/>
+          <animate attributeName="opacity" begin="1.2" dur="0.4" values="0;1" fill="freeze"/>
+        </g>
+      </g>
+
+      <!-- 第 2 屏 · 卡片横向滑入 + 色块呼吸 -->
+      <g transform="translate(120 1080)">
+        <g opacity="0">
+          <rect width="840" height="420" rx="28" fill="#fff" stroke="#eb3123" stroke-width="4"/>
+          <rect x="48" y="48" width="280" height="280" rx="18" fill="#ffe2d8"/>
+          <circle cx="188" cy="188" r="86" fill="#eb3123">
+            <animate attributeName="r" begin="3.4" dur="1.6" values="86;96;86" repeatCount="indefinite"/>
+          </circle>
+          <path d="M376 90h380v24H376z M376 146h320v24H376z M376 202h350v24H376z M376 258h270v24H376z" fill="#333"/>
+          <animateTransform attributeName="transform" type="translate" begin="2.9" dur="0.65" values="0 70;0 0" calcMode="spline" keyTimes="0;1" keySplines=".2 .72 .3 1" fill="freeze"/>
+          <animate attributeName="opacity" begin="2.9" dur="0.45" values="0;1" fill="freeze"/>
+        </g>
+      </g>
+
+      <!-- 第 3 屏 · 柱状逐条展开 + 循环脉冲点 -->
+      <g transform="translate(140 2120)">
+        <rect width="800" height="14" rx="7" fill="#f3d9d2"/>
+        <rect width="800" height="14" rx="7" fill="#eb3123">
+          <animate attributeName="width" begin="6.0" dur="0.8" values="0;800" calcMode="spline" keySplines=".32 0 .22 1" fill="freeze"/>
+        </rect>
+        <g opacity="0">
+          <rect y="80" width="180" height="160" rx="16" fill="#ffe2d8"/>
+          <rect x="220" y="80" width="180" height="160" rx="16" fill="#ffc8b8"/>
+          <rect x="440" y="80" width="180" height="160" rx="16" fill="#ffab94"/>
+          <rect x="660" y="80" width="180" height="160" rx="16" fill="#eb3123"/>
+          <animate attributeName="opacity" begin="6.6" dur="0.5" values="0;1" fill="freeze"/>
+        </g>
+        <g fill="#eb3123">
+          <circle cx="90" cy="340" r="10"><animate attributeName="opacity" begin="7.0" dur="1" values="1;.2;1" repeatCount="indefinite"/></circle>
+          <circle cx="310" cy="340" r="10"><animate attributeName="opacity" begin="7.15" dur="1" values="1;.2;1" repeatCount="indefinite"/></circle>
+          <circle cx="530" cy="340" r="10"><animate attributeName="opacity" begin="7.3" dur="1" values="1;.2;1" repeatCount="indefinite"/></circle>
+          <circle cx="750" cy="340" r="10"><animate attributeName="opacity" begin="7.45" dur="1" values="1;.2;1" repeatCount="indefinite"/></circle>
+        </g>
+      </g>
+
+      <!-- 第 4 屏 · 弹性缩放 + 旋转收尾 -->
+      <g transform="translate(540 3280)">
+        <g opacity="0">
+          <rect x="-240" y="-140" width="480" height="280" rx="32" fill="#eb3123"/>
+          <path d="M-120 0h240M0 -70v140" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+          <animateTransform attributeName="transform" type="scale" begin="9.2" dur="0.55" values="0;.85;1.06;1" keyTimes="0;.6;.85;1" calcMode="spline" keySplines=".2 .72 .3 1;.2 .72 .3 1;.2 .72 .3 1" fill="freeze"/>
+          <animate attributeName="opacity" begin="9.2" dur="0.2" values="0;1" fill="freeze"/>
+        </g>
+        <g opacity="0">
+          <path d="M0 -230 L16 -180 L66 -180 L26 -150 L42 -100 L0 -130 L-42 -100 L-26 -150 L-66 -180 L-16 -180 Z" fill="#ffb69f"/>
+          <animateTransform attributeName="transform" type="rotate" begin="9.8" dur="0.9" values="-180;0" fill="freeze"/>
+          <animate attributeName="opacity" begin="9.8" dur="0.4" values="0;1" fill="freeze"/>
+        </g>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 第二层：伸长器。它不画任何东西(opacity=0)，唯一作用是占布局高度。
+       注意它不能放进 height:0 容器里，否则撑不开页面。
+       height:auto + viewBox 固定比例 => width 变宽 = 页面变高 = 把上面的长图一段段露出来 -->
+  <svg viewBox="0 0 1080 2000" width="54%" opacity="0" style="display:block;height:auto;max-width:none!important;pointer-events:none;margin:0;line-height:0;">
+    <animate attributeName="width" begin="2.6"  dur="0.6" fill="freeze" calcMode="spline" keySplines=".42 0 .58 1" restart="never" values="54%;100%"/>
+    <animate attributeName="width" begin="5.7"  dur="0.6" fill="freeze" calcMode="spline" keySplines=".42 0 .58 1" restart="never" values="100%;146%"/>
+    <animate attributeName="width" begin="8.9"  dur="0.6" fill="freeze" calcMode="spline" keySplines=".42 0 .58 1" restart="never" values="146%;173%"/>
+    <animate attributeName="width" begin="11.9" dur="0.8" fill="freeze" calcMode="spline" keySplines=".42 0 .58 1" restart="never" values="173%;200%"/>
+  </svg>
+
+</section>
+</body>
+</html>
